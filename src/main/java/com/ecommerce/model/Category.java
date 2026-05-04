@@ -17,10 +17,6 @@ public class Category {
     @Column(nullable = false, unique = true, length = 120)
     private String slug;
 
-    @ManyToOne
-    @JoinColumn(name = "parent_id")
-    private Category parent;
-
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
@@ -48,9 +44,6 @@ public class Category {
 
     public String getSlug() { return slug; }
     public void setSlug(String slug) { this.slug = slug; }
-
-    public Category getParent() { return parent; }
-    public void setParent(Category parent) { this.parent = parent; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }

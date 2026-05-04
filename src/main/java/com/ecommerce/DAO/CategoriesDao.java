@@ -18,5 +18,28 @@ public class CategoriesDao {
             return em.createQuery("FROM Category", Category.class).getResultList();
         }
     }
+    public void addCategory(Category category) {
+        try (EntityManager em = Hibernate.getEntityManager()) {
+            em.getTransaction().begin();
+            em.persist(category);
+            em.getTransaction().commit();
+        }
+    }
+    public void deleteCategory(Category category) {
+        try (EntityManager em = Hibernate.getEntityManager()) {
+            em.getTransaction().begin();
+            Category managed = em.merge(category);
+            em.remove(managed);
+            em.getTransaction().commit();
+        }
+    }
+    public Category updateCategory(Category category) {
+        try (EntityManager em = Hibernate.getEntityManager()) {
+            em.getTransaction().begin();
+            Category updated = em.merge(category);
+            em.getTransaction().commit();
+            return updated;
+        }
+    }
 }
 
